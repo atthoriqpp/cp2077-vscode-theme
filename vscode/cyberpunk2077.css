@@ -988,3 +988,7 @@
 .cp-nrow .wxc-t::before { content: none; }
 .cp-nrow .wxc-i { display: inline-flex; margin-right: 6px; }
 .cp-nrow .wxc-i svg { display: block; }
+
+/* Performance pass 3. The edge glow covers the whole window, so its opacity breathes in 8 steps per half cycle (about 4 frames a second) instead of 60. A window without focus pauses the always-on animations: news row, edge glow, rec dot. */
+.monaco-workbench.cp-lv1 > .cp-edge::before, .monaco-workbench.cp-lv2 > .cp-edge::before { animation-timing-function: steps(8, end); }
+body.cp-bg .cp-nrow, body.cp-bg .cp-nrow *, body.cp-bg .cp-nrow *::before, body.cp-bg .cp-nrow *::after, body.cp-bg .monaco-workbench > .cp-edge, body.cp-bg .monaco-workbench > .cp-edge::before, body.cp-bg .statusbar-item[id*="nc.rec"] .codicon-circle-filled { animation-play-state: paused !important; }
